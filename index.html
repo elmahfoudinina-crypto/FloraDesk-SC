@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk</title>
+    <link rel="stylesheet" href="css/Style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+
+<body>
+    <header class="HEADER">
+        <div class="head">
+            <h2>Flora<span>Desk</span></h2>
+            <p>Nursery Inventory</p>
+        </div>
+    </header>
+    <main>
+        <div class="HERO">
+            <div class="hero1">
+                <h2>Tableau de bord</h2>
+                <p>Gérez votre pépinière,suivez votre stock et la météo</p>
+            </div>
+            <div class="hero2">
+                <div class="partie1">
+                    <p>Références(plantes)</p>
+                    <h2>120</h2>
+                </div>
+                <div class="partie2">
+                    <p>Quantité totale</p>
+                    <h2>3385<span>Unités</span></h2>
+                </div>
+                <div class="partie3">
+                    <p>Valeur de stock</p>
+                    <h2>438 979 <span>DH</span></h2>
+                </div>
+            </div>
+        </div>
+        <div class="Container">
+            <div class="METEO">
+
+                <div class="part1">
+                    <img src="assets/meteo.png">
+
+                    <div class="weather-search">
+                        <h5>Météo de la pépinière</h5>
+                        <input type="text" placeholder="Tapez la ville ..." id="Search">
+                    </div>
+                </div>
+
+                <div class="part2">
+                    <p>Température</p>
+                    <h3>--- <span>°C</span></h3>
+                </div>
+
+                <div class="part3">
+                    <p>Vent</p>
+                    <h3>--- <span>km/h</span></h3>
+                </div>
+
+                <div class="part4">
+                    <p>Précipitations</p>
+                    <h3>--- <span>mm</span></h3>
+                </div>
+
+            </div>
+            <div class="SEARCHING">
+                <h2>Inventaire des plantes</h2>
+                <div class="selecteurs">
+                    <input type="text" placeholder="Chercher une plante" id="search-plant">
+                    <select id="categorie-select">
+                        <option value="" selected>Toutes les catégories</option>
+                        <option value="1">Aromatique</option>
+                        <option value="2">Plante d'intérieur</option>
+                        <option value="3">Arbre fruitier</option>
+                        <option value="4">Succulente</option>
+                        <option value="5">Plante ornementale</option>
+                    </select>
+                    <select id="Sort-select">
+                        <option value="" selected>Sort: Name A-Z</option>
+                        <option value="1">Sort: Price</option>
+                    </select>
+                </div>
+            </div>
+            <section class="plants-section">
+                <div class="plants-container">
+
+
+                    <div class="plant-card">
+
+                        <div class="plant-header">
+                            <img src="./assets/photos.jpg" alt="Menthe Verte">
+                            <div class="plant-info">
+                                <span class="category">Aromatique</span>
+                                <span class="stock-status">En stock</span>
+
+                                <h3>Menthe Verte</h3>
+                                <p>Mentha spicata</p>
+                            </div>
+                        </div>
+
+                        <div class="plant-details">
+                            <p>Prix : <strong>15 DH</strong></p>
+                            <p>Quantité : <strong>46</strong></p>
+                        </div>
+
+                        <div class="plant-actions">
+                            <button type="button">Modifier</button>
+                            <button type="button">Supprimer</button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+        </div>
+
+    </main>
+</body>
+
+</html>

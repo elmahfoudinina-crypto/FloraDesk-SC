@@ -1,0 +1,350 @@
+body {
+    margin: 0;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+
+.HEADER {
+    display: flex;
+    justify-content: flex-start;
+    background-image: url("../assets/Backgroundfleur.jpg");
+    background-size: cover;
+    background-position: center;
+    padding: 150px;
+    color: white;
+}
+
+.head {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: -220px;
+    margin-left: -130px;
+    padding-right: 100px;
+}
+
+.head h2 {
+    color: rgba(48, 127, 48, 0.968);
+    font-size: 40px;
+    margin: 0;
+}
+
+.head h2 span {
+    color: #A8C66C;
+}
+
+.head p {
+    font-size: 20px;
+    font-weight: bold;
+    color: rgba(48, 127, 48, 0.968);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border-left: 1px solid white;
+    padding-left: 25px;
+    margin-left: 25px;
+}
+
+
+
+.HERO {
+    display: block;
+    margin-top: -270px;
+    padding-left: 18px;
+    color: white;
+    margin-top: -270px;
+    margin-bottom: 0;
+}
+
+.hero1 {
+    display: block;
+    margin-top: -30px;
+}
+
+.hero1 h2 {
+    font-size: 50px;
+    color: rgba(190, 239, 190, 0.676);
+    margin-bottom: 5px;
+}
+
+.hero1 p {
+    font-family: 'Trebuchet MS', sans-serif;
+    color: rgb(209, 245, 209);
+    margin-top: 0;
+}
+
+
+.hero2 {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.partie1,
+.partie2,
+.partie3 {
+    background-color: #F5F4ED;
+    border: 1px solid #DCE8D9;
+    border-radius: 18px;
+    color: #243D30;
+    width: 32%;
+    height: 120px;
+    padding: 15px 20px;
+    box-sizing: border-box;
+}
+
+.partie1 p,
+.partie2 p,
+.partie3 p {
+    font-size: 17px;
+    font-family: 'Trebuchet MS', sans-serif;
+    color: #526B53;
+    text-align: center;
+}
+
+.partie1 h2,
+.partie2 h2,
+.partie3 h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: #182820;
+    margin: 0;
+}
+
+.partie1 h2 {
+    text-align: center;
+}
+
+.partie2 h2,
+.partie3 h2 {
+    display: flex;
+    align-items: center;
+}
+
+.partie2 h2 span,
+.partie3 h2 span {
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 14px;
+    margin-left: 10px;
+    color: #526B53;
+}
+
+
+
+.Container {
+    background-color: rgba(120, 178, 120, 0.849);
+    padding: 25px;
+    box-sizing: border-box;
+    margin-top: 0;
+
+}
+
+.METEO {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    padding: 20px;
+    background-color: #F5F4ED;
+    border: 1px solid #E5E2D5;
+    border-radius: 18px;
+    box-sizing: border-box;
+    margin-bottom: 50px;
+     
+}
+
+.part1 {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.part1 img {
+    width: 75px;
+    height: 75px;
+    
+}
+
+.weather-search {
+    width: 100%;
+}
+
+.weather-search h5 {
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 19px;
+    color: #243D30;
+}
+
+.part1 input {
+    width: 100%;
+    height: 40px;
+    padding: 8px 15px;
+    border: 1px solid #D8D8C9;
+    border-radius: 25px;
+    background-color: white;
+    box-sizing: border-box;
+}
+
+.part2,
+.part3,
+.part4 {
+    flex: 1;
+    text-align: center;
+    border-left: 1px solid #D8D8C9;
+    padding: 10px;
+    color: #243D30;
+}
+
+.part2 p,
+.part3 p,
+.part4 p {
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 16px;
+}
+
+.part2 h3,
+.part3 h3,
+.part4 h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    color: #182820;
+}
+
+
+.SEARCHING {
+    padding: 25px;
+}
+
+.SEARCHING h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: normal;
+    color: #243D30;
+    border-bottom: 1px solid #05320a;
+    padding-bottom: 12px;
+}
+
+.selecteurs {
+    text-align: center;
+}
+
+.selecteurs input,
+.selecteurs select {
+    display: inline-block;
+    width: 300px;
+    height: 45px;
+    margin: 10px;
+    padding: 10px;
+    border: 1px solid #D8D8C9;
+    border-radius: 25px;
+    background-color: #FAF9F4;
+    color: #526B53;
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+
+
+.plants-section h2 {
+    color: #243D30;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    margin-left: 25px;
+}
+
+.plants-container {
+    text-align: center;
+}
+
+.plant-card {
+    display: inline-block;
+    width: 350px;
+    background-color: #FAF9F4;
+    border: 1px solid #E5E2D5;
+    border-radius: 18px;
+    padding: 15px;
+    margin: 10px;
+    box-sizing: border-box;
+}
+
+.plant-header img {
+    width: 38%;
+    height: 130px;
+    border-radius: 15px;
+    object-fit: cover;
+    vertical-align: top;
+}
+
+.plant-info {
+    display: inline-block;
+    width: 58%;
+    padding-left: 10px;
+    box-sizing: border-box;
+}
+
+.plant-info h3 {
+    color: #243D30;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    margin: 15px 0 5px;
+}
+
+.plant-info p {
+    color: #777;
+    font-style: italic;
+    margin: 0;
+}
+
+
+.category,
+.stock-status {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 7px 10px;
+    font-size: 12px;
+    margin-right: 3px;
+}
+
+.category {
+    background-color: #E4EDDC;
+    color: #426443;
+}
+
+.stock-status {
+    background-color: #E8F0CE;
+    color: #47713D;
+}
+
+
+
+.plant-details {
+    border-top: 1px solid #E5E2D5;
+    margin-top: 15px;
+    padding-top: 10px;
+    text-align: center;
+}
+
+.plant-details p {
+    display: inline-block;
+    width: 45%;
+    color: #333;
+    font-size: 14px;
+}
+
+.plant-actions {
+    text-align: center;
+}
+
+.plant-actions button {
+    display: inline-block;
+    width: 48%;
+    padding: 12px 5px;
+    border-radius: 12px;
+    font-size: 15px;
+}
+
+.plant-actions button {
+    background-color: #FFF0ED;
+    border: 1px solid #EABDB8;
+    color: #C94B4B;
+}

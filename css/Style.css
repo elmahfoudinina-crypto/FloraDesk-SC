@@ -49,7 +49,7 @@ body {
 .head p {
     font-size: 20px;
     font-weight: bold;
-    color: rgba(48, 127, 48, 0.968);
+    color:rgba(187, 228, 187, 0.954);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     border-left: 1px solid white;
     padding-left: 25px;
@@ -115,10 +115,13 @@ body {
 .partie1 h2,
 .partie2 h2,
 .partie3 h2 {
-    font-family: Georgia, serif;
+    font-family: Arial, sans-serif;
     font-size: 32px;
+    font-weight: bold;
+    font-variant-numeric: lining-nums;
     color: #182820;
     margin: 0;
+    text-align: center;
 }
 
 .partie1 h2 {
@@ -159,7 +162,7 @@ body {
     border: 1px solid #E5E2D5;
     border-radius: 18px;
     box-sizing: border-box;
-    margin-bottom: 50px;
+    margin-top: 50px;
     flex: wrap
 }
 
@@ -351,6 +354,201 @@ body {
     padding: 12px 20px;
     border: none;
     border-radius: 8px;
-    cursor: pointer;
     font-size: 15px;
+}
+
+
+
+@media screen and (max-width: 768px) {
+
+    .HEADER {
+        padding: 100px 25px;
+    }
+
+    .head {
+        margin: 0;
+        padding: 0;
+        flex-wrap: wrap;
+    }
+
+    .head h2 {
+        font-size: 32px;
+    }
+
+    .head p {
+        font-size: 16px;
+    }
+
+    .head button {
+        right: 20px;
+        top: 20px;
+    }
+
+    .HERO {
+        margin-top: -170px;
+        padding: 0 15px;
+    }
+
+    .hero1 h2 {
+        font-size: 38px;
+    }
+
+    .hero2 {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .partie1,
+    .partie2,
+    .partie3 {
+        width: 48%;
+    }
+
+    .METEO {
+        flex-wrap: wrap;
+    }
+
+    .part1 {
+        width: 100%;
+    }
+
+    .part2,
+    .part3,
+    .part4 {
+        min-width: 25%;
+    }
+
+    .selecteurs input,
+    .selecteurs select {
+        max-width: 45%;
+    }
+
+    .plants-container {
+        gap: 15px;
+    }
+
+    .plant-card {
+        width: 45%;
+        margin: 5px;
+    }
+}
+
+
+
+
+@media screen and (max-width: 480px) {
+
+    .HEADER {
+        padding: 85px 15px;
+    }
+
+    .head {
+        margin-top: -55px;
+        margin-left: 0;
+    }
+
+    .head h2 {
+        font-size: 27px;
+    }
+
+    .head p {
+        font-size: 13px;
+        padding-left: 10px;
+        margin-left: 10px;
+    }
+
+    .head button {
+        right: 15px;
+        top: 15px;
+        padding: 9px 12px;
+    }
+
+    .HERO {
+        margin-top: -130px;
+        padding: 0 12px;
+    }
+
+    .hero1 h2 {
+        font-size: 30px;
+    }
+
+    .hero1 p {
+        font-size: 13px;
+    }
+
+    .hero2 {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .partie1,
+    .partie2,
+    .partie3 {
+        width: 100%;
+        height: auto;
+        min-height: 100px;
+    }
+
+    .partie1 h2,
+    .partie2 h2,
+    .partie3 h2 {
+        justify-content: center;
+        font-size: 27px;
+    }
+
+    .METEO {
+        flex-direction: column;
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .part1 {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .weather-search {
+        width: 100%;
+    }
+
+    .part2,
+    .part3,
+    .part4 {
+        width: 100%;
+        border-left: none;
+        border-top: 1px solid #D8D8C9;
+    }
+
+    .SEARCHING {
+        padding: 15px;
+    }
+
+    .SEARCHING h2 {
+        font-size: 23px;
+    }
+
+    .selecteurs input,
+    .selecteurs select {
+        width: 100%;
+        max-width: 100%;
+        margin: 8px 0;
+    }
+
+    .plants-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .plant-card {
+        width: 100%;
+        max-width: 330px;
+        margin: 5px 0;
+    }
+
+    .add-plant {
+        width: 100%;
+        padding: 15px;
+        box-sizing: border-box;
+    }
 }

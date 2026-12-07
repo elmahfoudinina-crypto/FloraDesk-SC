@@ -14,7 +14,7 @@
         <div class="head">
             <h2>Flora<span>Desk</span></h2>
             <p>Nursery Inventory</p>
-          <button id="show-form" >Ajouter une plante</button>    
+            <button id="show-title">Ajouter une plante</button>
         </div>
     </header>
 
@@ -22,7 +22,7 @@
         <div class="HERO">
             <div class="hero1">
                 <h2>Tableau de bord</h2>
-                <p>Gérez votre pépinière,suivez votre stock et la météo</p>
+                <p>Gérez votre pépinière,suivez votre stock et la [m]étéo</p>
             </div>
 
             <div class="hero2">
@@ -100,7 +100,7 @@
                 </div>
             </section>
             <dialog class="add-plant" id="formulaire">
-                <h3>Ajouter une plante</h3>
+                <h3 id="form-title">+ Ajouter une plante</h3>
 
                 <form id="plant-form">
 
@@ -117,6 +117,8 @@
 
                     <input type="number" id="plant-quantity" placeholder="Quantité" required>
                     <input type="number" id="plant-price" placeholder="Prix unitaire" required>
+                    <input type="text" id="plant-scientific-name" placeholder="Nom scientifique" required>
+                    <input type="text" id="plant-image" placeholder="URL de l'image">
                     <button type="submit">Ajouter la plante</button>
                     <button onclick="closeForm()">Annuler</button>
                 </form>

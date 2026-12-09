@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk</title>
+    <link rel="stylesheet" href="css/Style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+
+<body>
+    <header class="HEADER">
+        <div class="head">
+            <h2>Flora<span>Desk</span></h2>
+            <p>Nursery Inventory</p>
+            <button id="show-title">Ajouter une plante</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="HERO">
+            <div class="hero1">
+                <h2>Tableau de bord</h2>
+                <p>Gérez votre pépinière,suivez votre stock et la [m]étéo</p>
+            </div>
+
+            <div class="hero2">
+                <div class="partie1">
+                    <p>Références(plantes)</p>
+                    <h2 id="total-references">0</h2>
+                </div>
+
+                <div class="partie2">
+                    <p>Quantité totale</p>
+                    <h2 id="total-quantity">0<span>Unités</span></h2>
+                </div>
+
+                <div class="partie3">
+                    <p>Valeur de stock</p>
+                    <h2 id="stock-value">0 <span>DH</span></h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="Container">
+            <div class="METEO">
+
+                <div class="part1">
+                    <img src="assets/meteo.png">
+
+                    <div class="weather-search">
+                        <h5>Météo de la pépinière</h5>
+                        <input type="text" placeholder="Tapez la ville ..." id="Search">
+                    </div>
+                </div>
+
+                <div class="part2">
+                    <p>Température</p>
+                    <h3><span id="temperature">---</span> <span>°C</span></h3>
+                </div>
+
+                <div class="part3">
+                    <p>Vent</p>
+                    <h3><span id="wind-speed">---</span> <span>km/h</span></h3>
+                </div>
+
+                <div class="part4">
+                    <p>Précipitations</p>
+                    <h3><span id="precipitation">---</span> <span>mm</span></h3>
+                </div>
+
+                <p id="weather-loading" hidden>Chargement de la météo...</p>
+                <p id="weather-error" hidden></p>
+                <p id="weather-advice"></p>
+
+            </div>
+
+            <div class="SEARCHING">
+                <h2>Inventaire des plantes</h2>
+
+                <div class="selecteurs">
+                    <input type="text" placeholder="Chercher une plante" id="search-plant">
+
+                    <select id="categorie-select">
+                        <option value="" selected>Toutes les catégories</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
+                    </select>
+
+                    <select id="Sort-select">
+                        <option value="az" selected>Sort: Name A-Z</option>
+                        <option value="za" selected>Sort: Name Z-A</option>
+                        <option value="prixCroissant">Sort: Prix croissant</option>
+                        <option value="prixDecroissant">Sort: Prix décroissant</option>
+                        <option value="QuantitéStock">Sort: Quantité en stock</option>
+                    </select>
+                </div>
+            </div>
+
+            <section class="plants-section">
+                <div class="plants-container">
+
+                </div>
+            </section>
+            <dialog class="add-plant" id="formulaire">
+                <h3 id="form-title">+ Ajouter une plante</h3>
+
+                <form id="plant-form">
+
+                    <input type="text" id="plant-name" placeholder="Nom de la plante" required>
+
+                    <select id="plant-category" required>
+                        <option value="">Choisir une catégorie</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
+                    </select>
+
+                    <input type="number" id="plant-quantity" placeholder="Quantité" required>
+                    <input type="number" id="plant-price" placeholder="Prix unitaire" required>
+                    <input type="text" id="plant-scientific-name" placeholder="Nom scientifique" required>
+                    <input type="text" id="plant-image" placeholder="URL de l'image">
+                    <button type="submit">Ajouter la plante</button>
+                    <button onclick="closeForm()">Annuler</button>
+                </form>
+            </dialog>
+
+        </div>
+
+    </main>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

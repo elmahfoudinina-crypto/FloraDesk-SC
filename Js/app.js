@@ -1,5 +1,7 @@
 // regex tout simplement c'est un standard il faut le respecter
 const nameRegex = /^[a-zA-ZÀ-ÿ\s]+$/;
+const nameScientifiqueRegex = /^[a-zA-ZÀ-ÿ\s]+$/;
+const urlRegex=/^https?:\/\/.+$/;
 const quantityRegex = /^[0-9]+$/;
 const priceRegex = /^[0-9]+(\.[0-9]+)?$/;
 
@@ -35,7 +37,7 @@ function displayData(data) {
     data.plants.forEach((plant) => {
         Container += `
                 <div class="plant-card">
-                    <img src="${plant.image}">
+                    <img id="imagePlant" src="${plant.image}">
                     <h3 class="plant-name">${plant.name}</h3>
                     <p>${plant.scientificName}</p>
                     <p>Catégorie : ${plant.category}</p>
@@ -94,12 +96,27 @@ function addPlant() {
         return;
     }
 
+      let plantNomScientifique = document.getElementById("plant-scientific-name").value;
+
+    if (!nameScientifiqueRegex.test(plantNomScientifique)) {
+        alert("Veuillez saisir un nom scientifique valide.");
+        return;
+    }
+     let plantUrl = document.getElementById("plant-image").value;
+
+    if (!urlRegex.test(plantUrl)) {
+        alert("Veuillez saisir un url valide.");
+        return;
+    }
+
+
     //2 l'ajout d une plante
 
     let newPlant = document.createElement("div");
     newPlant.classList.add("plant-card");
 
     newPlant.innerHTML += `
+    <img src="${document.getElementById("imagePlant").value}" alt="">
     <h3>${document.getElementById("plant-name").value}</h3>
     <p>Catégorie : ${document.getElementById("plant-category").value}</p>
     <p>Quantité : ${document.getElementById("plant-quantity").value}</p>
@@ -107,17 +124,17 @@ function addPlant() {
 `;
     plantsContainer.appendChild(newPlant);
     const Plantss = {
-    name: plantName,
-    category: document.getElementById("plant-category").value,
-    quantity: Number(plantQuantity),
-    price: Number(plantPrice)
-};
+        name: plantName,
+        category: document.getElementById("plant-category").value,
+        quantity: Number(plantQuantity),
+        price: Number(plantPrice)
+    };
 
-plantsList.push(Plantss);
-DisplayDashboard({ plants: plantsList });
+    plantsList.push(Plantss);
+    DisplayDashboard({ plants: plantsList });
 
-   
-  
+
+
 
 }
 // D / submit
@@ -204,7 +221,7 @@ function updatePlant() {
     selectedPlant.image = document.getElementById("plant-image").value;
 
     displayData({ plants: plantsList });
-} 
+}
 
 //G / supprimer une carte
 function DeletePlant(plants) {
@@ -217,16 +234,148 @@ function DeletePlant(plants) {
             const confirmation = confirm("Voulez-vous supprimer cette plante ?");
             if (confirmation) {
                 const plantIndex = plants.findIndex(function (plant) {
-    return plant.name === plantName;
-});
+                    return plant.name === plantName;
+                });
 
-plants.splice(plantIndex, 1);
+                plants.splice(plantIndex, 1);
 
-displayData({ plants: plantsList });
-DisplayDashboard({ plants: plantsList });
+                displayData({ plants: plantsList });
+                DisplayDashboard({ plants: plantsList });
 
             }
 
         });
     });
 }
+
+//H/ filtrage
+//1  rechercher une plante //
+const searchPlant = document.getElementById("search-plant");
+searchPlant.addEventListener("input", function () {
+    let searchValue = searchPlant.value.toLowerCase();
+    let plantsFiltered = plantsList.filter(function (plant) {
+
+        if (plant.name.toLowerCase().includes(searchValue)) {
+            return true;
+        }
+
+    });
+    displayData({ plants: plantsFiltered });
+})
+
+// 2 categorie//
+const categorySelect = document.getElementById("categorie-select");
+
+categorySelect.addEventListener("change", function () {
+
+    let categorieSearch = categorySelect.value;
+
+    if (categorieSearch === "") {
+        displayData({ plants: plantsList });
+    }
+    else {
+        let plantsFiltered = plantsList.filter(function (plant) {
+            return plant.category === categorieSearch;
+        });
+
+        displayData({ plants: plantsFiltered });
+    }
+
+});
+// Sort
+let plantsSorted
+const sortSelect = document.getElementById("Sort-select");
+sortSelect.addEventListener("change", function () {
+    let sortSearch = sortSelect.value;
+    if (sortSearch === "prixCroissant") {
+        plantsSorted = plantsList.sort(function (a, b) {
+            return a.price - b.price;
+        });
+
+        displayData({ plants: plantsSorted });
+    }
+    else if (sortSearch === "az") {
+        plantsSorted = plantsList.sort(function (a, b) {
+            return a.name.localeCompare(b.name);
+        });
+
+        displayData({ plants: plantsSorted });
+    }
+
+    else if (sortSearch === "za") {
+        plantsSorted = plantsList.sort(function (a, b) {
+            return b.name.localeCompare(a.name);
+        });
+        displayData({ plants: plantsSorted });
+    }
+    else if (sortSearch === "prixDecroissant") {
+        plantsSorted = plantsList.sort(function (a, b) {
+            return b.price - a.price;
+        });
+
+        displayData({ plants: plantsSorted });
+    }
+    else if (sortSearch === "QuantitéStock") {
+        plantsSorted = plantsList.sort(function (a, b) {
+            return b.quantity - a.quantity;
+        });
+
+        displayData({ plants: plantsSorted });
+    }
+})
+
+
+// METEO
+
+// Les éléments du widget météo
+const searchCity = document.getElementById("Search");
+const temperature = document.getElementById("temperature");
+const windSpeed = document.getElementById("wind-speed");
+const precipitation = document.getElementById("precipitation");
+
+let cities;
+let longitude;
+let latitude;
+
+searchCity.addEventListener("keydown", function (event) {
+
+    if (event.key === "Enter") {
+
+        cities = searchCity.value;
+
+        // Fetch 1 : rechercher la ville
+        fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${cities}&count=1&language=fr&format=json`)
+
+            .then(function (response) {
+                return response.json();
+            })
+
+            .then(function (data) {
+
+                console.log(data);
+
+                latitude = data.results[0].latitude;
+                longitude = data.results[0].longitude;
+
+                // Fetch 2 : récupérer la météo
+                fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation`)
+
+                    .then(function (response) {
+                        return response.json();
+                    })
+
+                    .then(function (weatherData) {
+
+                        console.log(weatherData);
+
+                        temperature.textContent = weatherData.current.temperature_2m;
+                        windSpeed.textContent = weatherData.current.wind_speed_10m;
+                        precipitation.textContent = weatherData.current.precipitation;
+
+                    });
+
+            });
+
+    }
+
+});
